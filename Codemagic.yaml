@@ -1,0 +1,40 @@
+name: Generate Project and Build IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer XcodeGen et générer le .xcodeproj
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compiler l'application sans signature
+        run: |
+          xcodebuild build \
+            -project MonApp.xcodeproj \
+            -scheme MonApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Empaqueter en .ipa non signé
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -r MonApp-unsigned.ipa Payload
+
+      - name: Exporter le fichier IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: MGVFirsty-unsigned-ipa
+          path: MGVFirsty-unsigned.ipa
