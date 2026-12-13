@@ -23,6 +23,6 @@ workflows:
         script: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/*.app Payload/
-          zip -r MonApp-unsigned.ipa Payload
+          zip -r MGVFirsty-unsigned.ipa Payload
     artifacts:
-      - MonApp-unsigned.ipa
+      - MGVFirsty-unsigned.ipa
