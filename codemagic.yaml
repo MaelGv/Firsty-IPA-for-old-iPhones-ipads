@@ -1,0 +1,13 @@
+name: FirstyGREEN
+options:
+  bundleIdPrefix: com.exemple
+targets:
+  MonApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+    settings:
+      base:
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
